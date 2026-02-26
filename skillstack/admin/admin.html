@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - SkillStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="#" class="sidebar-brand">
+            <img src="../Profile/sathyabama logo.png" alt="Sathyabama Logo">
+            <h2>SKILLSTACK</h2>
+        </a>
+        <div class="sidebar-profile">
+            <div class="sidebar-img">A</div>
+            <h3>Admin User</h3>
+            <span class="role-badge">Administrator</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="sidebar-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="../Profile/profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+            <a href="../Leaderboard/leaderboard.html" class="sidebar-link"><i class="fas fa-ranking-star"></i> Leaderboard</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-certificate"></i> Certificates</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="../Login/login.html" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="../Profile/sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <!-- Nav Links Moved to Sidebar -->
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Admin User</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="../Profile/profile.html">Profile</a>
+                        <a href="../Login/login.html">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- Admin content goes here -->
+    </main>
+</body>
+</html>

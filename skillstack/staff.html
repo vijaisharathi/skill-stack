@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>staff.coord · unified dashboard</title>
+  <!-- Font Awesome 6 (free) for subtle icons, keeps clean look -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: #f3f6fb;
+      display: flex;
+    }
+
+    /* ---------- SIDEBAR (refined) ---------- */
+    .sidebar {
+      width: 260px;
+      background: #ffffff;
+      height: 100vh;
+      padding: 2rem 1.2rem;
+      border-right: 1px solid rgba(0,0,0,0.05);
+      position: fixed;
+      box-shadow: 4px 0 12px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #1a2639;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .sidebar h2 i {
+      color: #2e5bff;
+      font-size: 1.8rem;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+    .profile-circle {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(145deg, #2e5bff, #5f8cff);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 400;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 16px rgba(46,91,255,0.2);
+      border: 3px solid white;
+      outline: 1px solid #eef2f8;
+    }
+    .profile h4 {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    .profile p {
+      font-size: 0.85rem;
+      color: #617388;
+      background: #f1f6fd;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+    }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .nav-links a {
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 500;
+      color: #3a4c62;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: 0.2s ease;
+    }
+    .nav-links a i {
+      width: 24px;
+      font-size: 1.2rem;
+      color: #6c86a6;
+    }
+    .nav-links a:hover {
+      background: #eaf1fd;
+      color: #1e3c8f;
+    }
+    .nav-links a:hover i {
+      color: #2e5bff;
+    }
+    .nav-links .active {
+      background: #2e5bff;
+      color: white;
+      box-shadow: 0 10px 18px -8px #2e5bff80;
+    }
+    .nav-links .active i {
+      color: white;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem 2.2rem;
+      width: calc(100% - 260px);
+      background: #f3f6fb;
+      min-height: 100vh;
+    }
+
+    /* top bar (implicit) */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1a2639;
+      letter-spacing: -0.02em;
+    }
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      color: #547094;
+    }
+
+    /* universal cards */
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      border: 1px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+      transition: all 0.2s;
+    }
+    .card h3 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #1e293b;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 2px solid #f0f4fe;
+      padding-bottom: 0.75rem;
+    }
+    .card h3 i {
+      color: #2e5bff;
+      font-size: 1.4rem;
+    }
+
+    /* ---------- STUDENT CARDS (enhanced) ---------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .student-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.6rem 1.2rem 1.4rem;
+      box-shadow: 0 8px 22px #e1e9f4;
+      border: 1px solid #ffffff50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.15s;
+    }
+    .student-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px -8px #a0bbdf;
+    }
+
+    .student-score {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: #eef5ff;
+      color: #1e4f8a;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid #cddfff;
+    }
+
+    .student-photo-wrap {
+      margin: 0.5rem 0 0.2rem;
+    }
+    .student-circle {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #2e5bff, #6392ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.6rem;
+      font-weight: 400;
+      box-shadow: 0 12px 18px -6px #2e5bff70;
+      border: 3px solid white;
+    }
+
+    .student-name {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #152b42;
+      margin-top: 0.6rem;
+    }
+    .student-roll {
+      font-size: 0.8rem;
+      background: #ecf3fa;
+      padding: 0.2rem 0.9rem;
+      border-radius: 50px;
+      color: #2c5779;
+      font-weight: 500;
+      margin: 0.3rem 0 0.6rem;
+    }
+
+    .student-meta {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      margin-top: 0.8rem;
+      background: #fafdff;
+      padding: 0.8rem 0.2rem;
+      border-radius: 44px;
+      border: 1px solid #eaf0f8;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .meta-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #617e9c;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .meta-value {
+      font-weight: 700;
+      color: #1a2b3e;
+      font-size: 1rem;
+    }
+
+    /* ---------- LEADERBOARD PODIUMS (refined) ---------- */
+    .leaderboard-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 2rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-card {
+      background: white;
+      border-radius: 32px 32px 20px 20px;
+      padding: 2rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,40,100,0.1);
+      border: 1px solid #fff;
+      transition: 0.2s;
+    }
+    .rank-1 {
+      min-width: 220px;
+      background: linear-gradient(145deg, #ffffff, #fffbf2);
+      border: 2px solid #ffcd7e;
+      transform: scale(1.05);
+      box-shadow: 0 25px 30px -12px #f9b84a60;
+    }
+    .rank-2, .rank-3 {
+      min-width: 170px;
+      background: #fdfdfd;
+      opacity: 0.95;
+      border: 1px solid #d9e5f0;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffb347;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 8px #0000001a;
+      border: 3px solid white;
+    }
+    .rank-1 .rank-badge { background: #f69c2c; width: 56px; height: 56px; font-size: 2rem; }
+
+    .rank-photo-wrap { margin: 0.2rem 0 0.8rem; }
+    .rank-circle {
+      background: linear-gradient(145deg, #1d4ed8, #5479ff);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      border: 3px solid white;
+      box-shadow: 0 12px 18px -6px #1d4ed8a0;
+    }
+    .rank-1 .rank-circle { width: 110px; height: 110px; font-size: 3.2rem; }
+    .rank-2 .rank-circle,
+    .rank-3 .rank-circle { width: 80px; height: 80px; font-size: 2.2rem; }
+
+    .rank-name { font-weight: 700; font-size: 1.2rem; color: #1e293b; margin: 0.3rem 0; }
+    .rank-score { font-weight: 800; color: #2563eb; background: #e1edff; padding: 0.3rem 1.2rem; border-radius: 40px; font-size: 1.2rem; }
+    .rank-1 .rank-score { font-size: 1.8rem; padding: 0.4rem 1.6rem; background: #fed79c; color: #874d00; }
+
+    /* ---------- PENDING REQUESTS (elegant) ---------- */
+    .request-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .request-item {
+      background: #f9fcff;
+      border-radius: 20px;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border: 1px solid #e6edf6;
+      transition: 0.1s;
+    }
+    .request-item:hover {
+      background: #ffffff;
+      border-color: #b8d1f3;
+    }
+    .req-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 200px;
+    }
+    .req-circle {
+      width: 48px;
+      height: 48px;
+      background: #4573d0;
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 6px #0000001a;
+    }
+    .req-info { line-height: 1.3; }
+    .req-name { font-weight: 700; color: #1e293b; }
+    .req-roll { font-size: 0.8rem; color: #5f7d9c; }
+
+    .req-body {
+      flex: 2;
+      min-width: 240px;
+    }
+    .req-text { font-weight: 500; color: #234; margin-bottom: 0.15rem; }
+    .req-date { font-size: 0.75rem; color: #7b8da0; display: flex; align-items: center; gap: 0.3rem; }
+
+    .req-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .btn-approve, .btn-reject {
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: white;
+      transition: 0.1s;
+      border: 1px solid transparent;
+    }
+    .btn-approve {
+      background: #e3f2e9;
+      color: #0a7143;
+      border-color: #b0dec6;
+    }
+    .btn-approve:hover { background: #c0e6d3; }
+    .btn-reject {
+      background: #ffe9e9;
+      color: #a12b2b;
+      border-color: #fbc5c5;
+    }
+    .btn-reject:hover { background: #ffd6d6; }
+
+    /* ---------- small responsive ---------- */
+    @media (max-width: 800px) {
+      .sidebar { width: 100px; padding: 1rem 0.5rem; }
+      .sidebar h2 span, .profile h4, .profile p, .nav-links a span { display: none; }
+      .nav-links a { justify-content: center; font-size: 1.4rem; }
+      .main-content { margin-left: 100px; width: calc(100% - 100px); }
+      .profile-circle { width: 60px; height: 60px; font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== SIDEBAR (same across all views) ========= -->
+<div class="sidebar">
+  <h2><i class="fas fa-crown"></i> <span>staff.coord</span></h2>
+  <div class="profile">
+    <div class="profile-circle">P</div>
+    <h4>Dr. Priya Sharma</h4>
+    <p>Staff Coordinator</p>
+  </div>
+  <div class="nav-links">
+    <!-- active class will be toggled by simple js below, but we set default to Students -->
+    <a href="#" class="nav-item active" data-page="students"><i class="fas fa-users"></i> <span>Students</span></a>
+    <a href="#" class="nav-item" data-page="class"><i class="fas fa-chart-simple"></i> <span>Class Leaderboard</span></a>
+    <a href="#" class="nav-item" data-page="overall"><i class="fas fa-trophy"></i> <span>Overall Leaderboard</span></a>
+    <a href="#" class="nav-item" data-page="pending"><i class="fas fa-clock"></i> <span>Pending Requests</span></a>
+  </div>
+</div>
+
+<!-- ========== MAIN PANEL ========== -->
+<div class="main-content" id="mainContent">
+  <!-- content dynamically replaced with js, but we embed default (Students) for reliability -->
+</div>
+
+<script>
+  (function() {
+    // ---------- DATA (from original, enriched) ----------
+    const students = [
+      { initials: 'S', name: 'Sneha Rao', roll: 'CS21B0018', score: 94.2, cgpa: 9.3, certs: 12, attendance: 94 },
+      { initials: 'V', name: 'Vikram Nair', roll: 'CS21B0022', score: 91.7, cgpa: 9.1, certs: 10, attendance: 89 },
+      { initials: 'A', name: 'Arjun Mehta', roll: 'CS21B0034', score: 89.4, cgpa: 8.9, certs: 7, attendance: 88 },
+      { initials: 'D', name: 'Dev Sharma', roll: 'CS21B0102', score: 95.8, cgpa: 9.6, certs: 15, attendance: 96 },
+      { initials: 'M', name: 'Meera Pillai', roll: 'CS21B0056', score: 97.1, cgpa: 9.8, certs: 18, attendance: 98 },
+    ];
+
+    const pendingRequests = [
+      { initials: 'S', name: 'Sneha Rao', roll: 'CS21B0018', text: 'Re-evaluation for CS Math assignment', date: '2026-02-12' },
+      { initials: 'V', name: 'Vikram Nair', roll: 'CS21B0022', text: 'Extension for project submission', date: '2026-02-15' },
+      { initials: 'A', name: 'Arjun Mehta', roll: 'CS21B0034', text: 'Request for intern credit approval', date: '2026-02-17' },
+    ];
+
+    // Helper: render page based on id
+    function renderPage(pageId) {
+      const container = document.getElementById('mainContent');
+      if (!container) return;
+
+      // update active class on nav
+      document.querySelectorAll('.nav-item').forEach(link => link.classList.remove('active'));
+      document.querySelector(`.nav-item[data-page="${pageId}"]`)?.classList.add('active');
+
+      let html = '';
+
+      if (pageId === 'students') {
+        html = `
+          <div class="page-header"><h1><i class="fas fa-user-graduate" style="margin-right:12px;"></i>My students</h1></div>
+          <div class="card">
+            <h3><i class="fas fa-id-card"></i> All students under guidance</h3>
+            <div class="card-grid">
+              ${students.map(s => `
+                <article class="student-card">
+                  <div class="student-score">${s.score}</div>
+                  <div class="student-photo-wrap"><div class="student-circle">${s.initials}</div></div>
+                  <div class="student-name">${s.name}</div>
+                  <div class="student-roll">${s.roll}</div>
+                  <div class="student-meta">
+                    <div class="meta-item"><span class="meta-label">CGPA</span><span class="meta-value">${s.cgpa}</span></div>
+                    <div class="meta-item"><span class="meta-label">Certificates</span><span class="meta-value">${s.certs}</span></div>
+                    <div class="meta-item"><span class="meta-label">Attendance</span><span class="meta-value">${s.attendance}%</span></div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } 
+      else if (pageId === 'class') {
+        const topThree = students.slice(0,3); // sneha, vikram, arjun (order as original)
+        html = `
+          <div class="page-header"><h1><i class="fas fa-ranking-star"></i> Class leaderboard</h1></div>
+          <div class="card">
+            <h3><i class="fas fa-chart-line"></i> Top 3 — class A</h3>
+            <div class="leaderboard-container">
+              <!-- rank2 (left) -->
+              <div class="rank-card rank-2">
+                <div class="rank-badge">2</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${topThree[1].initials}</div></div>
+                <div class="rank-name">${topThree[1].name}</div>
+                <div class="rank-score">${topThree[1].score}</div>
+              </div>
+              <!-- rank1 (center) -->
+              <div class="rank-card rank-1">
+                <div class="rank-badge">1</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${topThree[0].initials}</div></div>
+                <div class="rank-name">${topThree[0].name}</div>
+                <div class="rank-score">${topThree[0].score}</div>
+              </div>
+              <!-- rank3 (right) -->
+              <div class="rank-card rank-3">
+                <div class="rank-badge">3</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${topThree[2].initials}</div></div>
+                <div class="rank-name">${topThree[2].name}</div>
+                <div class="rank-score">${topThree[2].score}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      else if (pageId === 'overall') {
+        // overall top3: Meera(1), Dev(2), Sneha(3)
+        const overall = [students[4], students[3], students[0]]; // meera, dev, sneha
+        html = `
+          <div class="page-header"><h1><i class="fas fa-globe"></i> Overall leaderboard</h1></div>
+          <div class="card">
+            <h3><i class="fas fa-crown"></i> Institute wide top 3</h3>
+            <div class="leaderboard-container">
+              <div class="rank-card rank-2">
+                <div class="rank-badge">2</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${overall[1].initials}</div></div>
+                <div class="rank-name">${overall[1].name}</div>
+                <div class="rank-score">${overall[1].score}</div>
+              </div>
+              <div class="rank-card rank-1">
+                <div class="rank-badge">1</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${overall[0].initials}</div></div>
+                <div class="rank-name">${overall[0].name}</div>
+                <div class="rank-score">${overall[0].score}</div>
+              </div>
+              <div class="rank-card rank-3">
+                <div class="rank-badge">3</div>
+                <div class="rank-photo-wrap"><div class="rank-circle">${overall[2].initials}</div></div>
+                <div class="rank-name">${overall[2].name}</div>
+                <div class="rank-score">${overall[2].score}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      else if (pageId === 'pending') {
+        html = `
+          <div class="page-header"><h1><i class="fas fa-bell"></i> Pending requests</h1></div>
+          <div class="card">
+            <h3><i class="fas fa-list-check"></i> Awaiting action</h3>
+            <ul class="request-list">
+              ${pendingRequests.map(req => `
+                <li class="request-item">
+                  <div class="req-left">
+                    <div class="req-circle">${req.initials}</div>
+                    <div class="req-info">
+                      <div class="req-name">${req.name}</div>
+                      <div class="req-roll">${req.roll}</div>
+                    </div>
+                  </div>
+                  <div class="req-body">
+                    <div class="req-text">${req.text}</div>
+                    <div class="req-date"><i class="far fa-calendar-alt"></i> ${req.date}</div>
+                  </div>
+                  <div class="req-actions">
+                    <button class="btn-approve" onclick="alert('Approved (demo)')"><i class="fas fa-check"></i> Approve</button>
+                    <button class="btn-reject" onclick="alert('Rejected (demo)')"><i class="fas fa-times"></i> Reject</button>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // set up navigation clicks
+    document.querySelectorAll('.nav-item').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.dataset.page;
+        if (page) renderPage(page);
+        // also push state? optional
+        history.pushState({ page }, '', `#${page}`);
+      });
+    });
+
+    // handle initial load / hash
+    const initialPage = location.hash?.replace('#', '') || 'students';
+    renderPage(initialPage);
+
+    // popstate for back/forward
+    window.addEventListener('popstate', (e) => {
+      const page = location.hash?.replace('#', '') || 'students';
+      renderPage(page);
+    });
+  })();
+</script>
+<!-- subtle footer (not necessary) -->
+</body>
+</html>

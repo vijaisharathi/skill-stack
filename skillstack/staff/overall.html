@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>staff.coord · Overall Leaderboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <a href="#" class="sidebar-brand">
+        <img src="sathyabama logo.png" alt="Sathyabama Logo">
+        <h2>SKILLSTACK</h2>
+    </a>
+    <div class="sidebar-profile">
+        <div class="sidebar-img">P</div>
+        <h3>Dr. Priya Sharma</h3>
+        <span class="role-badge">Staff Coordinator</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="fas fa-users"></i> Students</a>
+        <a href="class.html" class="sidebar-link"><i class="fas fa-ranking-star"></i> Class Leaderboard</a>
+        <a href="overall.html" class="sidebar-link active"><i class="fas fa-trophy"></i> Overall Leaderboard</a>
+        <a href="pending-requests.html" class="sidebar-link"><i class="fas fa-clock"></i> Pending Requests</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="../Login/login.html" class="logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</aside>
+
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <!-- Nav Links Removed -->
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Dr. Priya Sharma</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#">Profile</a>
+                        <a href="#">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+<main class="main-content" id="mainContent">
+  <div class="leaderboard-container">
+      <div class="leaderboard-header-card">
+          <div class="header-left">
+              <div class="title-wrapper">
+                  <i class="fa-solid fa-earth-americas trophy-icon" style="color: #0ea5e9; background: #e0f2fe;"></i>
+                  <h2>Overall Leaderboard</h2>
+              </div>
+              <p class="subtitle">Institute-wide Top Performers</p>
+          </div>
+          
+          <div class="header-stats">
+              <div class="stat-item">
+                  <span class="stat-number">2480</span>
+                  <span class="stat-label">TOTAL STUDENTS</span>
+              </div>
+              <div class="stat-item">
+                  <span class="stat-number">8.1</span>
+                  <span class="stat-label">AVG CGPA</span>
+              </div>
+              <div class="stat-item">
+                  <span class="stat-number">99</span>
+                  <span class="stat-label">TOP SCORE</span>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Search Bar -->
+      <div class="leaderboard-controls">
+          <div class="search-container">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Search student by name, roll number, department...">
+          </div>
+      </div>
+
+      <!-- Top 3 Ranks -->
+      <div class="leaderboard-podium-section">
+          <div class="top-ranks-container">
+              <!-- Rank 2 -->
+              <div class="rank-card rank-2">
+                  <div class="rank-badge">2</div>
+                  <div class="rank-img">
+                      <span class="initials">D</span>
+                  </div>
+                  <h3 class="rank-name">Dev</h3>
+                  <div class="rank-score">95.8</div>
+              </div>
+
+              <!-- Rank 1 -->
+              <div class="rank-card rank-1">
+                  <!-- <div class="crown-icon"><i class="fa-solid fa-crown"></i></div> -->
+                  <div class="rank-badge">1</div>
+                  <div class="rank-img">
+                      <span class="initials">M</span>
+                  </div>
+                  <h3 class="rank-name">Meera</h3>
+                  <div class="rank-score">97.1</div>
+              </div>
+
+              <!-- Rank 3 -->
+              <div class="rank-card rank-3">
+                  <div class="rank-badge">3</div>
+                  <div class="rank-img">
+                      <span class="initials">S</span>
+                  </div>
+                  <h3 class="rank-name">Sneha</h3>
+                  <div class="rank-score">94.2</div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Student Rank List -->
+      <div class="rank-list-container">
+          <div class="rank-table-header">
+              <div class="rt-cell rank">RANK</div>
+              <div class="rt-cell student">STUDENT</div>
+              <div class="rt-cell dept">DEPT</div>
+              <div class="rt-cell sem">CGPA</div>
+              <div class="rt-cell badges">CERTIFICATES</div>
+              <div class="rt-cell credits">ATTENDANCE</div>
+              <div class="rt-cell progress">PROGRESS</div>
+              <div class="rt-cell trend">TREND</div>
+          </div>
+
+          <div class="rank-list-body">
+              <!-- Row 4 -->
+              <div class="rank-row">
+                  <div class="rt-cell rank">#4</div>
+                  <div class="rt-cell student">
+                      <div class="student-avatar" style="background: #e0e7ff; color: #4f46e5;">V</div>
+                      <div class="student-info">
+                          <span class="name">Vikram Nair</span>
+                          <span class="id">CS21B0022</span>
+                      </div>
+                  </div>
+                  <div class="rt-cell dept">CSE</div>
+                  <div class="rt-cell sem">9.1</div>
+                  <div class="rt-cell badges"><i class="fa-solid fa-certificate"></i> 10</div>
+                  <div class="rt-cell credits">89%</div>
+                  <div class="rt-cell progress">
+                      <div class="progress-bar"><div class="fill" style="width: 89%"></div></div>
+                      <span class="pct">89%</span>
+                  </div>
+                  <div class="rt-cell trend"><i class="fa-solid fa-minus stable"></i></div>
+              </div>
+              
+              <!-- Row 5 -->
+              <div class="rank-row">
+                  <div class="rt-cell rank">#5</div>
+                  <div class="rt-cell student">
+                      <div class="student-avatar" style="background: #fce7f3; color: #db2777;">A</div>
+                      <div class="student-info">
+                          <span class="name">Arjun Mehta</span>
+                          <span class="id">CS21B0034</span>
+                      </div>
+                  </div>
+                  <div class="rt-cell dept">IT</div>
+                  <div class="rt-cell sem">8.9</div>
+                  <div class="rt-cell badges"><i class="fa-solid fa-certificate"></i> 7</div>
+                  <div class="rt-cell credits">88%</div>
+                  <div class="rt-cell progress">
+                      <div class="progress-bar"><div class="fill" style="width: 88%"></div></div>
+                      <span class="pct">88%</span>
+                  </div>
+                  <div class="rt-cell trend"><i class="fa-solid fa-arrow-trend-down down"></i></div>
+              </div>
+          </div>
+      </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

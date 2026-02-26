@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="../Profile/profile.html">Profile</a>
+                <a href="../Leaderboard/leaderboard.html">Leaderboard</a>
+                <a href="#">Certificates</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Vijai sharathi</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#">Profile</a>
+                        <a href="#">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Left Sidebar -->
+            <aside class="sidebar-profile">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="sidebar-img-container">
+                        <img src="https://res.cloudinary.com/duibfmcw1/image/upload/v1769712514/WhatsApp_Image_2026-01-29_at_3.18.58_PM_y7fvrd.jpg" alt="Profile Photo" class="sidebar-profile-img">
+                    </div>
+                    <h2>Vijai Sharathi</h2>
+                    <p class="reg-no">REG: 44110890</p>
+                    <p class="dept">Computer Science - Section C5</p>
+                    <h3 class="cgpa">CGPA: 8.53</h3>
+                    <p class="email">vijaisharathi@gmail.com</p>
+                </div>
+
+                <hr class="sidebar-divider">
+
+                <!-- Stats -->
+                <div class="profile-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Current Semester:</span>
+                        <span class="stat-value highlight">4th</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Badges:</span>
+                        <span class="stat-value highlight">56</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">This Semester:</span>
+                        <span class="stat-value highlight">16/16</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Rank:</span>
+                        <span class="stat-value highlight">#1/120</span>
+                    </div>
+                </div>
+
+                <hr class="sidebar-divider">
+
+                <!-- Connect Links -->
+                <div class="profile-connect">
+                    <h3>Connect</h3>
+                    <div class="connect-links">
+                        <a href="#" class="connect-link">
+                            <i class="fa-brands fa-leetcode icon-leetcode"></i> LeetCode
+                        </a>
+                        <a href="#" class="connect-link">
+                            <i class="fa-brands fa-hackerrank icon-hackerrank"></i> HackerRank
+                        </a>
+                        <a href="#" class="connect-link">
+                            <i class="fa-solid fa-code icon-codechef"></i> CodeChef
+                        </a> <!-- Using solid code icon for CodeChef generic fallback if brand icon unavailable -->
+                        <a href="#" class="connect-link">
+                            <i class="fa-brands fa-github icon-github"></i> GitHub
+                        </a>
+                        <a href="#" class="connect-link">
+                            <i class="fa-brands fa-linkedin icon-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area Placeholder -->
+            <div class="dashboard-content">
+                
+                <!-- Semester Progress Section -->
+                <div class="semester-progress-card">
+                    <div class="progress-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Semester 4 Progress</h3>
+                        <div class="progress-badges">
+                            <span class="badge badge-info"><i class="fa-solid fa-circle-info"></i> 16 Credits Required</span>
+                            <span class="badge badge-warning"><i class="fa-solid fa-hourglass-half"></i> In Progress</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 43.75%;"></div>
+                        <span class="progress-text">7/16 Credits</span>
+                    </div>
+
+                    <div class="progress-footer">
+                        <span class="credit-update positive"><i class="fa-solid fa-arrow-up"></i> Carried Forward: +3 Credits</span>
+                        <span class="credit-update negative"><i class="fa-solid fa-circle-exclamation"></i> Disciplinary: -3 Credits</span>
+                    </div>
+                </div>
+
+                <!-- Semester Credit Tracker -->
+                <div class="credit-tracker-card">
+                    <div class="tracker-header">
+                        <h3><i class="fa-solid fa-star"></i> SEMESTER CREDIT TRACKER</h3>
+                    </div>
+                    
+                    <div class="tracker-table-container">
+                        <table class="tracker-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>CREDIT STARS (16 TOTAL)</th>
+                                    <th>EARNED</th>
+                                    <th>REMAINING</th>
+                                    <th>% COMPLETED</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="sem-name">SEMESTER 4</td>
+                                    <td>
+                                        <div class="stars-container">
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-solid fa-star star filled"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                            <i class="fa-regular fa-star star empty"></i>
+                                        </div>
+                                    </td>
+                                    <td class="earned-count">7</td>
+                                    <td><span class="status-badge warning">9 left</span></td>
+                                    <td>
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 44%"></div>
+                                            <span class="mini-progress-text">44%</span>
+                                        </div>
+                                    </td>
+                                    <td><i class="fa-solid fa-xmark status-icon negative"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="tracker-footer">
+                        <p>Maintain Your Credit Stars for Guaranteed Success!</p>
+                    </div>
+                </div>
+
+                <!-- Credit Categories Section -->
+                <div class="credit-categories-grid">
+                    <!-- Academic Card -->
+                    <div class="category-card academic">
+                        <div class="category-header">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="category-title">
+                                <h4>Academic</h4>
+                                <span class="required-badge">Required: 8</span>
+                            </div>
+                        </div>
+                        <div class="category-list">
+                            <div class="category-item">
+                                <span class="item-name">NPTEL Exam</span>
+                                <span class="item-points">4 pts</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="item-name">Coursera</span>
+                                <span class="item-points">3 pts</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="item-name">Value-added Course</span>
+                                <span class="item-points">4 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Co-curricular Card -->
+                    <div class="category-card co-curricular">
+                        <div class="category-header">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div class="category-title">
+                                <h4>Co-curricular</h4>
+                                <span class="required-badge">Required: 4</span>
+                            </div>
+                        </div>
+                        <div class="category-list">
+                            <div class="category-item">
+                                <span class="item-name">Hackathon Participation</span>
+                                <span class="item-points">3 pts</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="item-name">Coding Contest</span>
+                                <span class="item-points">3 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra-curricular Card -->
+                    <div class="category-card extra-curricular">
+                         <div class="category-header">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <div class="category-title">
+                                <h4>Extra-curricular</h4>
+                                <span class="required-badge">Required: 4</span>
+                            </div>
+                        </div>
+                        <div class="category-list">
+                            <div class="category-item">
+                                <span class="item-name">Sports - Cricket</span>
+                                <span class="item-points">3 pts</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="item-name">NCC Activity</span>
+                                <span class="item-points">3 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements Section -->
+                 <div class="achievements-section">
+                    <div class="achievements-header">
+                        <h3><i class="fa-solid fa-medal"></i> Recent Achievements</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    
+                    <div class="achievements-list">
+                        <!-- Achievement 1 -->
+                        <div class="achievement-item">
+                            <div class="achievement-accent"></div>
+                            <div class="achievement-content">
+                                <span class="achievement-date">15 Jan 2024</span>
+                                <h4 class="achievement-title">Hackathon Winner - Smart India Hackathon</h4>
+                            </div>
+                            <div class="achievement-points">
+                                <span class="points-badge">+6 Credits</span>
+                            </div>
+                        </div>
+
+                        <!-- Achievement 2 -->
+                        <div class="achievement-item">
+                            <div class="achievement-accent"></div>
+                            <div class="achievement-content">
+                                <span class="achievement-date">10 Jan 2024</span>
+                                <h4 class="achievement-title">NPTEL Certification - Python for Data Science</h4>
+                            </div>
+                            <div class="achievement-points">
+                                <span class="points-badge">+4 Credits</span>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+</body>
+</html>

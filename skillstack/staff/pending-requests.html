@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>staff.coord · Pending Requests</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <a href="#" class="sidebar-brand">
+        <img src="sathyabama logo.png" alt="Sathyabama Logo">
+        <h2>SKILLSTACK</h2>
+    </a>
+    <div class="sidebar-profile">
+        <div class="sidebar-img">P</div>
+        <h3>Dr. Priya Sharma</h3>
+        <span class="role-badge">Staff Coordinator</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="fas fa-users"></i> Students</a>
+        <a href="class.html" class="sidebar-link"><i class="fas fa-ranking-star"></i> Class Leaderboard</a>
+        <a href="overall.html" class="sidebar-link"><i class="fas fa-trophy"></i> Overall Leaderboard</a>
+        <a href="pending-requests.html" class="sidebar-link active"><i class="fas fa-clock"></i> Pending Requests</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="../Login/login.html" class="logout-link">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</aside>
+
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <!-- Nav Links Removed -->
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Dr. Priya Sharma</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#">Profile</a>
+                        <a href="#">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+<main class="main-content" id="mainContent">
+  <div class="leaderboard-container" style="align-items: flex-start;"> <!-- Reuse container for width/padding -->
+    
+    <div class="page-header" style="margin-bottom: 2rem; width: 100%;">
+        <h1 style="display: flex; align-items: center; gap: 15px; font-size: 1.5rem; color: #1e293b;">
+            <i class="fas fa-list-check" style="color: #3b82f6;"></i> Awaiting action
+        </h1>
+    </div>
+
+    <ul class="request-list">
+        <!-- Item 1 -->
+        <li class="request-item">
+            <div class="req-left">
+                <div class="req-circle">S</div>
+                <div class="req-info">
+                    <div class="req-name">Sneha Rao</div>
+                    <div class="req-roll">CS21B0018</div>
+                </div>
+            </div>
+            <div class="req-body">
+                <div class="req-text">Re-evaluation for CS Math assignment</div>
+                <div class="req-date"><i class="far fa-calendar-alt"></i> 2026-02-12</div>
+            </div>
+            <div class="req-actions">
+                <button class="btn-approve"><i class="fas fa-check"></i> Approve</button>
+                <button class="btn-reject"><i class="fas fa-times"></i> Reject</button>
+            </div>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="request-item">
+            <div class="req-left">
+                <div class="req-circle">V</div>
+                <div class="req-info">
+                    <div class="req-name">Vikram Nair</div>
+                    <div class="req-roll">CS21B0022</div>
+                </div>
+            </div>
+            <div class="req-body">
+                <div class="req-text">Extension for project submission</div>
+                <div class="req-date"><i class="far fa-calendar-alt"></i> 2026-02-15</div>
+            </div>
+            <div class="req-actions">
+                <button class="btn-approve"><i class="fas fa-check"></i> Approve</button>
+                <button class="btn-reject"><i class="fas fa-times"></i> Reject</button>
+            </div>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="request-item">
+            <div class="req-left">
+                <div class="req-circle">A</div>
+                <div class="req-info">
+                    <div class="req-name">Arjun Mehta</div>
+                    <div class="req-roll">CS21B0034</div>
+                </div>
+            </div>
+            <div class="req-body">
+                <div class="req-text">Request for intern credit approval</div>
+                <div class="req-date"><i class="far fa-calendar-alt"></i> 2026-02-17</div>
+            </div>
+            <div class="req-actions">
+                <button class="btn-approve"><i class="fas fa-check"></i> Approve</button>
+                <button class="btn-reject"><i class="fas fa-times"></i> Reject</button>
+            </div>
+        </li>
+    </ul>
+
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

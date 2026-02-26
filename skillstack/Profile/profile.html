@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="../Dashboard/dashboard.html">Dashboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="../Leaderboard/leaderboard.html">Leaderboard</a>
+                <a href="#">Certificates</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Vijai sharathi</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#">Profile</a>
+                        <a href="#">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="cover-page">
+            <div class="user-cover">
+                <div class="back-image">
+                    <img>
+                </div>
+                <div class="profile-image">
+                    <img src="https://res.cloudinary.com/duibfmcw1/image/upload/v1769712514/WhatsApp_Image_2026-01-29_at_3.18.58_PM_y7fvrd.jpg" id="profile-pic">
+                    <input type="file" id="profile-upload" accept="image/*" hidden>
+                    <label for="profile-upload" class="edit-profile-icon">
+                        <i class="fa fa-camera"></i>
+                    </label>
+                </div>
+                <div class="student-details">
+                    <div class="name-with-stars">
+                        <h1>Vijai Sharathi</h1>
+                        <div class="profile-stars-container">
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-solid fa-star star filled"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                            <i class="fa-regular fa-star star empty"></i>
+                        </div>
+                    </div>
+                    <p>vijaisharathi@gmail.com</p>
+                    <div class="student-personal">
+                        <p>Reg no:44110890</p>
+                        <p>B.E Computer Science and Engineering</p>
+                        <p>2nd Year</p>
+                        <p>Section:C5</p>
+                    </div>
+                    <div class="student-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Badges</div>
+                            <div class="stat-value">56</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Semester</div>
+                            <div class="stat-value">4</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">CGPA</div>
+                            <div class="stat-value">8.53</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Rank</div>
+                            <div class="stat-value">1st</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="student-progress">
+            <div class="left-progress">
+                <div class="contact">
+                    <h1>Contact</h1>
+                    <a href="mailto:vijaisharathi@gmail.com">
+                        <i class="fa fa-envelope"></i>
+                        <span>vijaisharathi@gmail.com</span>
+                    </a>
+                    <a href="tel:1234567890">
+                        <i class="fa fa-phone"></i>
+                        <span>1234567890</span>
+                    </a>
+                    
+                </div>
+                <div class="code-profile" id="code-profile-section">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h1>Code Profile</h1>
+                        <div>
+                            <i class="fa-solid fa-pen-to-square edit-btn" onclick="toggleEditProfiles()" title="Edit Profiles" style="cursor: pointer; color: #777;"></i>
+                            <i class="fa-solid fa-check save-btn" onclick="saveProfiles()" title="Save" style="cursor: pointer; color: green; display: none;"></i>
+                        </div>
+                    </div>
+                    <div id="profiles-list">
+                        <a href="https://www.linkedin.com/in/vijai-sharathi">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/vijai-sharathi">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Github</span>
+                        </a>
+                        <a href="">
+                            <i class="fa-brands fa-leetcode"></i>
+                            <span>Leetcode</span>
+                        </a>
+                        <a href="https://www.hackerrank.com/vijai-sharathi">
+                            <i class="fa-brands fa-hackerrank"></i>
+                            <span>Hackerrank</span>
+                        </a>
+                        <a href="https://www.codeforces.com/profile/vijai-sharathi">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Codeforces</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="right-progress">
+                <div class="progress-tabs">
+                    <a href="#" class="active" data-tab="overview"><i class="fa fa-pie-chart"></i>Overview</a>
+                    <a href="#" data-tab="certificates"><i class="fa fa-certificate"></i>Certificates</a>
+                    <a href="#" data-tab="projects"><i class="fa fa-code"></i>Projects</a>
+                    <a href="#" data-tab="achievements"><i class="fa fa-trophy"></i>Achievements</a>
+                    <a href="#" data-tab="internships"><i class="fa-solid fa-briefcase"></i>Internships</a>
+                </div>
+
+                <!-- Tab: Overview -->
+                <div class="tab-content active" id="tab-overview">
+                    <div class="overview-section">
+                        <div class="semester-chart-wrapper">
+                            <div class="semester-title">Semester Progress</div>
+                            <div class="pie-chart-container" id="chart-container">
+                                <!-- SVG Chart will be injected here by JS -->
+                                <div class="inner-circle">
+                                    <img src="sathyabama logo.png" height="75px" width="75px">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="semester-details-card" id="sem-details">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-arrow-pointer"></i>
+                                <p>Hover over a semester to see details</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task History Timeline -->
+                    <div class="task-history-section">
+                        <h3>Recent Activity</h3>
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">15 Jan 2024</span>
+                                    <h4>Smart India Hackathon</h4>
+                                    <p>Winner - ₹1,00,000 prize</p>
+                                    <span class="timeline-badge">+6 Credits</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">10 Jan 2024</span>
+                                    <h4>NPTEL Python Course</h4>
+                                    <p>Elite certification with 85%</p>
+                                    <span class="timeline-badge">+4 Credits</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">05 Jan 2024</span>
+                                    <h4>Workshop on AI/ML</h4>
+                                    <p>Two-day workshop attended</p>
+                                    <span class="timeline-badge">+2 Credits</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">20 Dec 2023</span>
+                                    <h4>Internship at Google</h4>
+                                    <p>Summer internship completed</p>
+                                    <span class="timeline-badge">+12 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Certificates -->
+                <div class="tab-content" id="tab-certificates">
+                    <div class="certificates-page">
+                        <div class="cert-page-header">
+                            <h2>My Certificates</h2>
+                        </div>
+
+                        <!-- Section: Course Certificates -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-graduation-cap"></i> Course Certificates</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('courses')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-courses">
+                                <div class="cert-card" data-title="Python for Data Science" data-issuer="NPTEL" data-date="Jan 2024" data-credits="4" data-desc="Completed the NPTEL Python for Data Science course with Elite certification. Covered topics including NumPy, Pandas, Matplotlib, and basic ML algorithms.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                                    <h4>Python for Data Science</h4>
+                                    <p class="cert-issuer">NPTEL</p>
+                                    <p class="cert-date">Jan 2024</p>
+                                    <span class="cert-credit-badge">4 Credits</span>
+                                </div>
+                                <div class="cert-card" data-title="Machine Learning" data-issuer="Coursera" data-date="Nov 2023" data-credits="3" data-desc="Completed Andrew Ng's Machine Learning Specialization on Coursera. Topics: Supervised learning, neural networks, and recommender systems.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                                    <h4>Machine Learning</h4>
+                                    <p class="cert-issuer">Coursera</p>
+                                    <p class="cert-date">Nov 2023</p>
+                                    <span class="cert-credit-badge">3 Credits</span>
+                                </div>
+                                <div class="cert-card" data-title="Web Development Bootcamp" data-issuer="Udemy" data-date="Sep 2023" data-credits="3" data-desc="Full-stack web development bootcamp covering HTML, CSS, JavaScript, Node.js, React, and MongoDB.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                                    <h4>Web Development Bootcamp</h4>
+                                    <p class="cert-issuer">Udemy</p>
+                                    <p class="cert-date">Sep 2023</p>
+                                    <span class="cert-credit-badge">3 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Hackathon Certificates -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-trophy"></i> Hackathon Certificates</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('hackathons')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-hackathons">
+                                <div class="cert-card cert-card-gold" data-title="Smart India Hackathon" data-issuer="SIH 2023" data-date="Dec 2023" data-credits="6" data-desc="Winner of the Smart India Hackathon 2023. Developed an AI-powered solution for healthcare. Prize: ₹1,00,000.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-trophy"></i></div>
+                                    <h4>Smart India Hackathon</h4>
+                                    <p class="cert-issuer">SIH 2023</p>
+                                    <p class="cert-date">Dec 2023</p>
+                                    <span class="cert-credit-badge">6 Credits</span>
+                                </div>
+                                <div class="cert-card" data-title="Internal Hackathon" data-issuer="Sathyabama" data-date="Oct 2023" data-credits="4" data-desc="Participated in the internal hackathon organized by Sathyabama University. Built a campus navigation app.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-people-group"></i></div>
+                                    <h4>Internal Hackathon</h4>
+                                    <p class="cert-issuer">Sathyabama</p>
+                                    <p class="cert-date">Oct 2023</p>
+                                    <span class="cert-credit-badge">4 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Internship Certificates -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-briefcase"></i> Internship Certificates</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('internships')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-internships">
+                                <div class="cert-card cert-card-teal" data-title="Software Dev Intern" data-issuer="Google" data-date="Summer 2023" data-credits="6" data-desc="Completed a summer internship at Google working on the Search team. Developed features for the Knowledge Graph using Python and TensorFlow.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-building"></i></div>
+                                    <h4>Software Dev Intern</h4>
+                                    <p class="cert-issuer">Google</p>
+                                    <p class="cert-date">Summer 2023</p>
+                                    <span class="cert-credit-badge">6 Credits</span>
+                                </div>
+                                <div class="cert-card cert-card-teal" data-title="ML Research Intern" data-issuer="Microsoft" data-date="Winter 2023" data-credits="4" data-desc="Winter research internship at Microsoft Research India. Worked on natural language processing models for regional languages.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                                    <h4>ML Research Intern</h4>
+                                    <p class="cert-issuer">Microsoft</p>
+                                    <p class="cert-date">Winter 2023</p>
+                                    <span class="cert-credit-badge">4 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Workshop Certificates -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-chalkboard-user"></i> Workshop Certificates</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('workshops')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-workshops">
+                                <div class="cert-card cert-card-orange" data-title="Workshop on AI/ML" data-issuer="IIT Madras" data-date="Jan 2024" data-credits="2" data-desc="Two-day hands-on workshop on Artificial Intelligence and Machine Learning conducted by IIT Madras faculty.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-chalkboard"></i></div>
+                                    <h4>Workshop on AI/ML</h4>
+                                    <p class="cert-issuer">IIT Madras</p>
+                                    <p class="cert-date">Jan 2024</p>
+                                    <span class="cert-credit-badge">2 Credits</span>
+                                </div>
+                                <div class="cert-card cert-card-orange" data-title="IoT & Embedded Systems" data-issuer="Sathyabama" data-date="Aug 2023" data-credits="2" data-desc="Workshop on Internet of Things and Embedded Systems covering Arduino, Raspberry Pi, and sensor integration.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-microchip"></i></div>
+                                    <h4>IoT & Embedded Systems</h4>
+                                    <p class="cert-issuer">Sathyabama</p>
+                                    <p class="cert-date">Aug 2023</p>
+                                    <span class="cert-credit-badge">2 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Research Publications -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-flask"></i> Research Publications</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('research')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-research">
+                                <div class="cert-card cert-card-purple" data-title="AI in Healthcare" data-issuer="IEEE Conference" data-date="Feb 2024" data-credits="4" data-desc="Published a research paper titled 'Deep Learning Approaches for Early Disease Detection' at the IEEE International Conference on Healthcare.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-file-lines"></i></div>
+                                    <h4>AI in Healthcare</h4>
+                                    <p class="cert-issuer">IEEE Conference</p>
+                                    <p class="cert-date">Feb 2024</p>
+                                    <span class="cert-credit-badge">4 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Event Organization -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-calendar-check"></i> Event Organization</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('events')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-events">
+                                <div class="cert-card cert-card-pink" data-title="Tech Fest Organizer" data-issuer="Sathyabama" data-date="Mar 2024" data-credits="2" data-desc="Organized the annual technical festival as a core committee member. Led the web development and coding competition tracks.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                                    <h4>Tech Fest Organizer</h4>
+                                    <p class="cert-issuer">Sathyabama</p>
+                                    <p class="cert-date">Mar 2024</p>
+                                    <span class="cert-credit-badge">2 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Other Activities -->
+                        <div class="cert-category">
+                            <div class="cert-category-header">
+                                <h3><i class="fa-solid fa-hands-helping"></i> Other Activities (NSS/NCC/Volunteer)</h3>
+                                <button class="cert-add-btn" onclick="addCertificate('other')"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            <div class="cert-grid" id="cert-other">
+                                <div class="cert-card cert-card-green" data-title="NSS Camp" data-issuer="NSS Unit" data-date="Dec 2023" data-credits="3" data-desc="Participated in the 7-day NSS Special Camp focused on rural development. Activities included tree plantation, awareness campaigns, and community service.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                                    <h4>NSS Camp</h4>
+                                    <p class="cert-issuer">NSS Unit</p>
+                                    <p class="cert-date">Dec 2023</p>
+                                    <span class="cert-credit-badge">3 Credits</span>
+                                </div>
+                                <div class="cert-card cert-card-green" data-title="Blood Donation Drive" data-issuer="Red Cross" data-date="Nov 2023" data-credits="3" data-desc="Volunteered and organized the annual blood donation drive in collaboration with Red Cross. Successfully coordinated 200+ donors.">
+                                    <div class="cert-card-icon"><i class="fa-solid fa-users"></i></div>
+                                    <h4>Blood Donation Drive</h4>
+                                    <p class="cert-issuer">Red Cross</p>
+                                    <p class="cert-date">Nov 2023</p>
+                                    <span class="cert-credit-badge">3 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Tab: Projects -->
+                <div class="tab-content" id="tab-projects">
+                    <div class="projects-page">
+                        <div class="proj-header">
+                            <h2>My Projects</h2>
+                            <button class="proj-add-btn"><i class="fa-solid fa-plus"></i> Add Project</button>
+                        </div>
+
+                        <div class="proj-list-modern">
+                            <!-- Project Card 1: E-Learning -->
+                            <div class="proj-card-modern">
+                                <div class="proj-img-side" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div class="proj-info-side">
+                                    <div class="proj-top">
+                                        <h3>E-Learning Platform</h3>
+                                        <div class="proj-links">
+                                            <a href="#" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                            <a href="#" title="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                        </div>
+                                    </div>
+                                    <p>A full-stack learning management system allowing video course streaming, quiz tracking, and student progress analytics.</p>
+                                    <div class="proj-tech-stack">
+                                        <span><i class="fa-brands fa-react"></i> React</span>
+                                        <span><i class="fa-brands fa-node-js"></i> Node.js</span>
+                                        <span><i class="fa-solid fa-database"></i> MongoDB</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project Card 2: Weather App -->
+                            <div class="proj-card-modern">
+                                <div class="proj-img-side" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                                </div>
+                                <div class="proj-info-side">
+                                    <div class="proj-top">
+                                        <h3>Weather Dashboard</h3>
+                                        <div class="proj-links">
+                                            <a href="#" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                            <a href="#" title="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                        </div>
+                                    </div>
+                                    <p>Real-time weather tracking application providing 5-day forecasts, humidity levels, and wind speeds using OpenWeather API.</p>
+                                    <div class="proj-tech-stack">
+                                        <span><i class="fa-brands fa-js"></i> JavaScript</span>
+                                        <span><i class="fa-solid fa-cloud"></i> Rest API</span>
+                                        <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project Card 3: AI Chatbot -->
+                            <div class="proj-card-modern">
+                                <div class="proj-img-side" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="proj-info-side">
+                                    <div class="proj-top">
+                                        <h3>AI Support Chatbot</h3>
+                                        <div class="proj-links">
+                                            <a href="#" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                            <a href="#" title="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                        </div>
+                                    </div>
+                                    <p>Intelligent customer support agent using NLP to understand queries, sentiment, and route complex issues to human agents.</p>
+                                    <div class="proj-tech-stack">
+                                        <span><i class="fa-brands fa-python"></i> Python</span>
+                                        <span><i class="fa-solid fa-brain"></i> TensorFlow</span>
+                                        <span><i class="fa-solid fa-flask"></i> Flask</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project Card 4: E-Commerce -->
+                            <div class="proj-card-modern">
+                                <div class="proj-img-side" style="background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                </div>
+                                <div class="proj-info-side">
+                                    <div class="proj-top">
+                                        <h3>Digital Storefront</h3>
+                                        <div class="proj-links">
+                                            <a href="#" title="Source Code"><i class="fa-brands fa-github"></i></a>
+                                            <a href="#" title="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                        </div>
+                                    </div>
+                                    <p>Responsive e-commerce platform featuring product filtering, cart management, and secure Stripe payment integration.</p>
+                                    <div class="proj-tech-stack">
+                                        <span><i class="fa-brands fa-react"></i> React</span>
+                                        <span><i class="fa-brands fa-node"></i> Express</span>
+                                        <span><i class="fa-brands fa-stripe"></i> Stripe</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Tab: Achievements -->
+                <div class="tab-content" id="tab-achievements">
+                    <div class="achievements-page">
+                        <div class="achv-page-header">
+                            <h2>Achievements & Awards</h2>
+                        </div>
+
+                        <!-- Section: Hackathons & Competitions -->
+                        <div class="achv-category">
+                            <div class="achv-category-header">
+                                <h3><i class="fa-solid fa-code"></i> Hackathons & Competitions</h3>
+                            </div>
+                            <div class="achv-grid">
+                                <div class="achv-card">
+                                    <div class="achv-card-icon achv-icon-gold">
+                                        <i class="fa-solid fa-trophy"></i>
+                                    </div>
+                                    <h4>Hackathon Winner</h4>
+                                    <p class="achv-event">SIH 2023</p>
+                                    <p class="achv-desc">1st Place – Built an AI-powered healthcare solution. Prize: ₹1,00,000</p>
+                                    <span class="achv-credit-badge">6 Credits</span>
+                                </div>
+                                <div class="achv-card">
+                                    <div class="achv-card-icon achv-icon-silver">
+                                        <i class="fa-solid fa-medal"></i>
+                                    </div>
+                                    <h4>CodeChef Contest</h4>
+                                    <p class="achv-event">CodeChef Starters 2024</p>
+                                    <p class="achv-desc">Ranked in Top 50 out of 5000+ participants across India</p>
+                                    <span class="achv-credit-badge">4 Credits</span>
+                                </div>
+                                <div class="achv-card">
+                                    <div class="achv-card-icon achv-icon-purple">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </div>
+                                    <h4>Internal Hackathon</h4>
+                                    <p class="achv-event">Sathyabama 2023</p>
+                                    <p class="achv-desc">Runner Up – Developed a campus navigation mobile app</p>
+                                    <span class="achv-credit-badge">4 Credits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                    </div>
+                </div>
+
+                <!-- Tab: Internships -->
+                <div class="tab-content" id="tab-internships">
+                    <div class="internships-page">
+                        <div class="intern-page-header">
+                            <h2>Internship Experience</h2>
+                        </div>
+
+                        <!-- Internship Card 1 -->
+                        <div class="intern-card">
+                            <div class="intern-card-left">
+                                <div class="intern-company-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">
+                                    <i class="fa-brands fa-google"></i>
+                                </div>
+                                <div class="intern-timeline-line"></div>
+                            </div>
+                            <div class="intern-card-right">
+                                <div class="intern-card-header">
+                                    <div>
+                                        <h3>Software Development Intern</h3>
+                                        <p class="intern-company">Google India</p>
+                                    </div>
+                                    <div class="intern-badges">
+                                        <span class="intern-mode-badge intern-mode-office"><i class="fa-solid fa-building"></i> In-Office</span>
+                                        <span class="intern-duration-badge"><i class="fa-regular fa-calendar"></i> Jun 2023 – Aug 2023</span>
+                                    </div>
+                                </div>
+                                <div class="intern-field">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    <span>Field: <strong>Full Stack Development</strong></span>
+                                </div>
+                                <p class="intern-desc">Worked on the Google Search Knowledge Graph team. Built internal dashboards and optimized backend APIs serving millions of daily requests.</p>
+                                <div class="intern-skills">
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-react"></i> React</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-database"></i> BigQuery</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-docker"></i> Docker</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-cloud"></i> GCP</span>
+                                </div>
+                                <span class="intern-credit-badge">6 Credits</span>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 2 -->
+                        <div class="intern-card">
+                            <div class="intern-card-left">
+                                <div class="intern-company-icon" style="background: linear-gradient(135deg, #00a4ef, #7fba00);">
+                                    <i class="fa-brands fa-microsoft"></i>
+                                </div>
+                                <div class="intern-timeline-line"></div>
+                            </div>
+                            <div class="intern-card-right">
+                                <div class="intern-card-header">
+                                    <div>
+                                        <h3>ML Research Intern</h3>
+                                        <p class="intern-company">Microsoft Research India</p>
+                                    </div>
+                                    <div class="intern-badges">
+                                        <span class="intern-mode-badge intern-mode-remote"><i class="fa-solid fa-wifi"></i> Remote</span>
+                                        <span class="intern-duration-badge"><i class="fa-regular fa-calendar"></i> Dec 2023 – Feb 2024</span>
+                                    </div>
+                                </div>
+                                <div class="intern-field">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    <span>Field: <strong>Machine Learning / NLP</strong></span>
+                                </div>
+                                <p class="intern-desc">Developed NLP models for regional language processing. Contributed to research on transformer-based architectures for low-resource Indian languages.</p>
+                                <div class="intern-skills">
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-brain"></i> TensorFlow</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-robot"></i> NLP</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-chart-line"></i> Data Analysis</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-git-alt"></i> Git</span>
+                                </div>
+                                <span class="intern-credit-badge">4 Credits</span>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 3 -->
+                        <div class="intern-card">
+                            <div class="intern-card-left">
+                                <div class="intern-company-icon" style="background: linear-gradient(135deg, #ff6f00, #ff8f00);">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div class="intern-timeline-line"></div>
+                            </div>
+                            <div class="intern-card-right">
+                                <div class="intern-card-header">
+                                    <div>
+                                        <h3>Frontend Developer Intern</h3>
+                                        <p class="intern-company">Zoho Corporation</p>
+                                    </div>
+                                    <div class="intern-badges">
+                                        <span class="intern-mode-badge intern-mode-office"><i class="fa-solid fa-building"></i> In-Office</span>
+                                        <span class="intern-duration-badge"><i class="fa-regular fa-calendar"></i> May 2024 – Jul 2024</span>
+                                    </div>
+                                </div>
+                                <div class="intern-field">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    <span>Field: <strong>Frontend Engineering</strong></span>
+                                </div>
+                                <p class="intern-desc">Designed and developed responsive UI components for Zoho CRM. Improved page load performance by 35% through code splitting and lazy loading.</p>
+                                <div class="intern-skills">
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-react"></i> React</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-gauge-high"></i> Performance</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-universal-access"></i> Accessibility</span>
+                                </div>
+                                <span class="intern-credit-badge">4 Credits</span>
+                            </div>
+                        </div>
+
+                        <!-- Internship Card 4 -->
+                        <div class="intern-card">
+                            <div class="intern-card-left">
+                                <div class="intern-company-icon" style="background: linear-gradient(135deg, #6c63ff, #a78bfa);">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+                            <div class="intern-card-right">
+                                <div class="intern-card-header">
+                                    <div>
+                                        <h3>Cybersecurity Intern</h3>
+                                        <p class="intern-company">TCS iON</p>
+                                    </div>
+                                    <div class="intern-badges">
+                                        <span class="intern-mode-badge intern-mode-remote"><i class="fa-solid fa-wifi"></i> Remote</span>
+                                        <span class="intern-duration-badge"><i class="fa-regular fa-calendar"></i> Jan 2024 – Mar 2024</span>
+                                    </div>
+                                </div>
+                                <div class="intern-field">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    <span>Field: <strong>Cybersecurity & Networking</strong></span>
+                                </div>
+                                <p class="intern-desc">Performed vulnerability assessments and penetration testing. Built automated security scanning tools and documented threat reports.</p>
+                                <div class="intern-skills">
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-linux"></i> Linux</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-terminal"></i> Bash</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-network-wired"></i> Networking</span>
+                                    <span class="intern-skill-tag"><i class="fa-solid fa-shield-halved"></i> Pen Testing</span>
+                                    <span class="intern-skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+                                </div>
+                                <span class="intern-credit-badge">3 Credits</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Certificate Detail Modal -->
+    <div class="cert-modal-overlay" id="cert-modal">
+        <div class="cert-modal">
+            <button class="cert-modal-close" id="cert-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="cert-modal-body">
+                <!-- Left: Details -->
+                <div class="cert-modal-details">
+                    <div class="cert-modal-header">
+                        <div class="cert-modal-icon" id="modal-icon"><i class="fa-solid fa-award"></i></div>
+                        <div>
+                            <h2 id="modal-title">Certificate Title</h2>
+                            <p class="cert-modal-issuer" id="modal-issuer">Issuer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-modal-meta">
+                        <div class="cert-modal-meta-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span id="modal-date">Date</span>
+                        </div>
+                        <div class="cert-modal-meta-item">
+                            <i class="fa-solid fa-star"></i>
+                            <span id="modal-credits">Credits</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-modal-desc">
+                        <h4>Description</h4>
+                        <p id="modal-desc">Certificate description will appear here.</p>
+                    </div>
+
+                    <div class="cert-modal-upload-section">
+                        <h4>Certificate File</h4>
+                        <div class="cert-upload-area" id="cert-upload-area">
+                            <input type="file" id="cert-file-input" accept="image/*,.pdf" hidden>
+                            <label for="cert-file-input" class="cert-upload-label" id="cert-upload-label">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Click to upload certificate</span>
+                                <small>Supports: Images, PDF</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: File Preview -->
+                <div class="cert-modal-preview" id="cert-preview-area">
+                    <div class="cert-preview-empty" id="cert-preview-empty">
+                        <i class="fa-solid fa-file-image"></i>
+                        <p>No certificate file uploaded</p>
+                        <small>Upload a file to preview it here</small>
+                    </div>
+                    <img id="cert-preview-img" class="cert-preview-file" style="display:none;" alt="Certificate Preview">
+                    <iframe id="cert-preview-pdf" class="cert-preview-file" style="display:none;" title="Certificate PDF"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

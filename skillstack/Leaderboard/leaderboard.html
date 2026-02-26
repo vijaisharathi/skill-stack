@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="leaderboard.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <a href="#">
+                    <img src="sathyabama logo.png" alt="Sathyabama Logo">
+                    <h1>SATHYABAMA</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="../Dashboard/dashboard.html">Dashboard</a>
+                <a href="../Profile/profile.html">Profile</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="#">Certificates</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-button notification-button">
+                    <i class="fa fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button type="button" class="profile-button">
+                        <i class="fa fa-user"></i>
+                        <span class="profile-name">Vijai sharathi</span>
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#">Profile</a>
+                        <a href="#">Logout <i class="fa fa-sign-out"></i></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="leaderboard-container">
+            <div class="leaderboard-header-card">
+                <div class="header-left">
+                    <div class="title-wrapper">
+                        <i class="fa-solid fa-trophy trophy-icon"></i>
+                        <h2>Leaderboard</h2>
+                    </div>
+                    <p class="subtitle">Top performers across all departments</p>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">TOTAL STUDENTS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">57</span>
+                        <span class="stat-label">AVG CREDITS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">96</span>
+                        <span class="stat-label">TOP SCORE</span>
+                    </div>
+                </div>
+            
+            <!-- Search Bar -->
+            <div class="leaderboard-controls">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search student by name, department...">
+                </div>
+            </div>
+
+            <!-- Top 3 Ranks -->
+            <div class="leaderboard-podium-section">
+                <div class="top-ranks-container">
+                    <!-- Rank 2 -->
+                    <div class="rank-card rank-2">
+                        <div class="rank-badge">2</div>
+                        <div class="rank-img">
+                            <span class="initials">X</span>
+                        </div>
+                        <h3 class="rank-name">XYZ</h3>
+                        <div class="rank-score">62</div>
+                    </div>
+
+                    <!-- Rank 1 -->
+                    <div class="rank-card rank-1">
+                        <!-- <div class="crown-icon"><i class="fa-solid fa-crown"></i></div> -->
+                        <div class="rank-badge">1</div>
+                        <div class="rank-img">
+                            <span class="initials">X</span>
+                        </div>
+                        <h3 class="rank-name">XYZ</h3>
+                        <div class="rank-score">70</div>
+                    </div>
+
+                    <!-- Rank 3 -->
+                    <div class="rank-card rank-3">
+                        <div class="rank-badge">3</div>
+                        <div class="rank-img">
+                            <span class="initials">X</span>
+                        </div>
+                        <h3 class="rank-name">XYZ</h3>
+                        <div class="rank-score">58</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Rank List -->
+            <div class="rank-list-container">
+                <div class="rank-table-header">
+                    <div class="rt-cell rank">RANK</div>
+                    <div class="rt-cell student">STUDENT</div>
+                    <div class="rt-cell dept">DEPARTMENT</div>
+                    <div class="rt-cell sem">SEMESTER</div>
+                    <div class="rt-cell badges">TOTAL BADGES</div>
+                    <div class="rt-cell credits">CURRENT CREDITS</div>
+                    <div class="rt-cell progress">PROGRESS</div>
+                    <div class="rt-cell trend">TREND</div>
+                </div>
+
+                <div class="rank-list-body">
+                    <!-- Row 4 -->
+                    <div class="rank-row">
+                        <div class="rt-cell rank">#4</div>
+                        <div class="rt-cell student">
+                            <div class="student-avatar" style="background: #e0e7ff; color: #4f46e5;">KH</div>
+                            <div class="student-info">
+                                <span class="name">XYZ</span>
+                                <span class="id">123456789</span>
+                            </div>
+                        </div>
+                        <div class="rt-cell dept">CSE - A</div>
+                        <div class="rt-cell sem">Semester 3</div>
+                        <div class="rt-cell badges"><i class="fa-solid fa-trophy"></i> 46</div>
+                        <div class="rt-cell credits">8.5</div>
+                        <div class="rt-cell progress">
+                            <div class="progress-bar"><div class="fill" style="width: 48%"></div></div>
+                            <span class="pct">48%</span>
+                        </div>
+                        <div class="rt-cell trend"><i class="fa-solid fa-arrow-up up"></i></div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="rank-row">
+                        <div class="rt-cell rank">#5</div>
+                        <div class="rt-cell student">
+                            <div class="student-avatar" style="background: #fae8ff; color: #c026d3;">LC</div>
+                            <div class="student-info">
+                                <span class="name">XYZ</span>
+                                <span class="id">123456789</span>
+                            </div>
+                        </div>
+                        <div class="rt-cell dept">ECE - B</div>
+                        <div class="rt-cell sem">Semester 3</div>
+                        <div class="rt-cell badges"><i class="fa-solid fa-trophy"></i> 44</div>
+                        <div class="rt-cell credits">9</div>
+                        <div class="rt-cell progress">
+                            <div class="progress-bar"><div class="fill" style="width: 46%"></div></div>
+                            <span class="pct">46%</span>
+                        </div>
+                        <div class="rt-cell trend"><i class="fa-solid fa-arrow-up up"></i></div>
+                    </div>
+
+                    <!-- Row 6 (Current User Highlight) -->
+                    <div class="rank-row current-user">
+                        <div class="rt-cell rank">#6</div>
+                        <div class="rt-cell student">
+                            <div class="student-avatar" style="background: #dcfce7; color: #16a34a;">VS</div>
+                            <div class="student-info">
+                                <span class="name"><b>Vijai sharathi (You)</b></span>
+                                <span class="id">2021IT023</span>
+                            </div>
+                        </div>
+                        <div class="rt-cell dept">IT - A</div>
+                        <div class="rt-cell sem">Semester 4</div>
+                        <div class="rt-cell badges"><i class="fa-solid fa-trophy"></i> 40</div>
+                        <div class="rt-cell credits">9.7</div>
+                        <div class="rt-cell progress">
+                            <div class="progress-bar"><div class="fill" style="width: 42%"></div></div>
+                            <span class="pct">42%</span>
+                        </div>
+                        <div class="rt-cell trend"><i class="fa-solid fa-minus stable"></i></div>
+                    </div>
+
+                    <!-- Row 7 -->
+                    <div class="rank-row">
+                        <div class="rt-cell rank">#7</div>
+                        <div class="rt-cell student">
+                            <div class="student-avatar" style="background: #ffedd5; color: #ea580c;">MR</div>
+                            <div class="student-info">
+                                <span class="name">XYZ</span>
+                                <span class="id">123456789</span>
+                            </div>
+                        </div>
+                        <div class="rt-cell dept">EEE - A</div>
+                        <div class="rt-cell sem">Semester 3</div>
+                        <div class="rt-cell badges"><i class="fa-solid fa-trophy"></i> 38</div>
+                        <div class="rt-cell credits">7.8</div>
+                        <div class="rt-cell progress">
+                            <div class="progress-bar"><div class="fill" style="width: 40%"></div></div>
+                            <span class="pct">40%</span>
+                        </div>
+                        <div class="rt-cell trend"><i class="fa-solid fa-arrow-down down"></i></div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Student Details Modal -->
+    <div id="studentModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <div class="modal-avatar">KH</div>
+                <div class="modal-title">
+                    <h2 id="modalStudentName">Kevin Hart</h2>
+                    <p id="modalStudentId">2021CS011 | CSE - A</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-code"></i> Completed Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-tag">Python <i class="fa-solid fa-check-circle"></i></div>
+                        <div class="skill-tag">Java <i class="fa-solid fa-check-circle"></i></div>
+                        <div class="skill-tag">Web Development <i class="fa-solid fa-check-circle"></i></div>
+                        <div class="skill-tag">Data Structures <i class="fa-solid fa-check-circle"></i></div>
+                        <div class="skill-tag">Machine Learning <i class="fa-solid fa-check-circle"></i></div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-medal"></i> Recent Achievements</h3>
+                    <ul class="achievements-list">
+                        <li>
+                            <span class="ach-date">Oct 12</span>
+                            <span class="ach-text">Completed "Advanced Python" Certification</span>
+                        </li>
+                        <li>
+                            <span class="ach-date">Sep 28</span>
+                            <span class="ach-text">Won 1st Place in Hackathon</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('studentModal');
+        const closeBtn = document.querySelector('.close-modal');
+        const studentRows = document.querySelectorAll('.rank-row:not(.current-user)'); // Exclude current user if needed, or include all
+
+        // Open Modal on Row Click
+        studentRows.forEach(row => {
+            row.addEventListener('click', () => {
+                // In a real app, you'd fetch data based on the student ID here.
+                // For now, we use static data or could fetch from row attributes.
+                const name = row.querySelector('.student-info .name').innerText;
+                const id = row.querySelector('.student-info .id').innerText;
+                const dept = row.querySelector('.rt-cell.dept').innerText;
+                const initials = row.querySelector('.student-avatar').innerText;
+                const color = row.querySelector('.student-avatar').style.color;
+                const bg = row.querySelector('.student-avatar').style.background;
+
+                // Update Modal Content
+                document.getElementById('modalStudentName').innerText = name;
+                document.getElementById('modalStudentId').innerText = `${id} | ${dept}`;
+                
+                const modalAvatar = document.querySelector('.modal-avatar');
+                modalAvatar.innerText = initials;
+                modalAvatar.style.background = bg;
+                modalAvatar.style.color = color;
+
+                modal.style.display = 'flex';
+            });
+        });
+
+        // Close Modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
